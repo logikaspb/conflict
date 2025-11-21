@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Git Шпаргалка</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px auto;
+        max-width: 900px;
+        line-height: 1.6;
+        background: #f7f9fc;
+        color: #222;
+    }
+    h1 {
+        text-align: center;
+        color: #2a5bd7;
+        margin-bottom: 30px;
+    }
+    h2 {
+        color: #1e3c78;
+        border-left: 6px solid #2a5bd7;
+        padding-left: 10px;
+        margin-top: 40px;
+    }
+    pre {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 15px;
+        overflow-x: auto;
+    }
+    code {
+        font-family: monospace;
+    }
+    .block {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+</style>
+</head>
+<body>
+
+<h1>📘 Git Шпаргалка по веткам и merge</h1>
+
+<div class="block">
+<h2>🟦 1. Ветки</h2>
+
+<b>Показать ветки:</b>
+<pre><code>git branch</code></pre>
+
+<b>Создать ветку:</b>
+<pre><code>git branch &lt;имя&gt;</code></pre>
+
+<b>Перейти в ветку:</b>
+<pre><code>git checkout &lt;имя&gt;</code></pre>
+
+<b>Создать + перейти:</b>
+<pre><code>git checkout -b &lt;имя&gt;</code></pre>
+</div>
+
+<div class="block">
+<h2>🟩 2. Работа с файлами</h2>
+
+<b>Проверить состояние:</b>
+<pre><code>git status</code></pre>
+
+<b>Добавить изменения:</b>
+<pre><code>git add &lt;файл&gt;
+git add .</code></pre>
+
+<b>Сделать коммит:</b>
+<pre><code>git commit -m "описание"</code></pre>
+</div>
+
+<div class="block">
+<h2>🟧 3. Слияние веток (merge)</h2>
+
+<b>Перейти в ветку, куда идёт merge:</b>
+<pre><code>git checkout main</code></pre>
+
+<b>Сделать merge:</b>
+<pre><code>git merge &lt;ветка&gt;</code></pre>
+</div>
+
+<div class="block">
+<h2>🟥 4. Разрешение конфликтов</h2>
+
+Когда возникает конфликт, Git вставляет в файл маркеры:
+
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+код из main
+=======
+код из feature
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+</code></pre>
+
+<b>Шаги решения:</b>
+<ol>
+  <li>Удалить конфликтные маркеры</li>
+  <li>Оставить итоговый вариант кода</li>
+  <li>Пометить файл как решённый:
+  <pre><code>git add &lt;файл&gt;</code></pre></li>
+  <li>Завершить merge:
+  <pre><code>git commit</code></pre></li>
+</ol>
+</div>
+
+<div class="block">
+<h2>🟪 5. Отмена и откат</h2>
+
+<b>Отменить merge:</b>
+<pre><code>git merge --abort</code></pre>
+
+<b>Отменить изменения в файле:</b>
+<pre><code>git checkout -- &lt;файл&gt;</code></pre>
+
+<b>Спрятать изменения:</b>
+<pre><code>git stash
+git stash pop</code></pre>
+</div>
+
+<div class="block">
+<h2>🟫 6. Работа с удалённым репозиторием</h2>
+
+<b>Добавить origin:</b>
+<pre><code>git remote add origin &lt;url&gt;</code></pre>
+
+<b>Отправить ветку:</b>
+<pre><code>git push -u origin &lt;ветка&gt;</code></pre>
+
+<b>Получить изменения:</b>
+<pre><code>git pull</code></pre>
+</div>
+
+<div class="block">
+<h2>🟦 7. Алгоритм merge (идеальный)</h2>
+
+<ol>
+  <li>Перейти в feature-ветку</li>
+  <li><code>git add .</code></li>
+  <li><code>git commit -m "..."</code></li>
+  <li>Перейти в main:<br>
+  <pre><code>git checkout main
+git pull</code></pre></li>
+  <li>Выполнить merge:<br>
+  <pre><code>git merge feature</code></pre></li>
+  <li>Если есть конфликт — решить, затем:<br>
+  <pre><code>git add .
+git commit</code></pre></li>
+  <li>Отправить изменения:<br>
+  <pre><code>git push</code></pre></li>
+</ol>
+
+</div>
+
+</body>
+</html>
